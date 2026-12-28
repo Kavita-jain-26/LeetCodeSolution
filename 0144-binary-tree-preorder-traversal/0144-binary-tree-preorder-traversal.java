@@ -14,7 +14,7 @@
  * }
  */
 class Solution {
-    public List<Integer> preorderTraversal(TreeNode root) {
+    /* public List<Integer> preorderTraversal(TreeNode root) {
         List<Integer> res = new ArrayList<>();
         dfs(root, res);
         return res;
@@ -24,5 +24,29 @@ class Solution {
         res.add(root.val);
         dfs(root.left, res);
         dfs(root.right, res);
+    } */
+
+    public List<Integer> preorderTraversal(TreeNode root) {
+        List<Integer> res = new ArrayList<>();
+        Deque<TreeNode> stack  = new ArrayDeque<>();
+        if(root == null) return res;
+        TreeNode cur = root;
+        stack.push(root);
+        
+        while(!stack.isEmpty()) {
+           cur  = stack.pop();
+           res.add(cur.val);
+
+           if(cur.right != null){
+            stack.push(cur.right);
+           }
+           if(cur.left != null){
+            stack.push(cur.left);
+           }
+
+        }
+        return res;
+
+        
     }
 }
